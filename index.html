@@ -1,0 +1,989 @@
+ <html lang="pt-BR">
+ <head>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <title>Biologia Celular — Composição, Água e Macromoléculas</title>
+   <style>
+     :root {
+       --azul: #2563eb;
+       --azul-claro: #dbeafe;
+       --verde: #16a34a;
+       --verde-claro: #dcfce7;
+       --roxo: #7c3aed;
+       --roxo-claro: #ede9fe;
+       --laranja: #ea580c;
+       --laranja-claro: #ffedd5;
+       --rosa: #db2777;
+       --rosa-claro: #fce7f3;
+       --cinza-fundo: #f8fafc;
+       --cinza-borda: #e2e8f0;
+       --texto: #1e293b;
+       --texto-suave: #64748b;
+     }
+
+     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+     body {
+       font-family: 'Segoe UI', system-ui, sans-serif;
+       background: var(--cinza-fundo);
+       color: var(--texto);
+       line-height: 1.7;
+     }
+
+     /* HEADER */
+     header {
+       background: linear-gradient(135deg, #1e3a8a 0%, #7c3aed 100%);
+       color: white;
+       padding: 48px 24px;
+       text-align: center;
+     }
+     header .tag {
+       display: inline-block;
+       background: rgba(255,255,255,0.2);
+       border-radius: 999px;
+       padding: 4px 16px;
+       font-size: 0.8rem;
+       letter-spacing: 2px;
+       text-transform: uppercase;
+       margin-bottom: 16px;
+     }
+     header h1 { font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 800; margin-bottom: 12px; }
+     header p { font-size: 1.1rem; opacity: 0.85; max-width: 600px; margin: 0 auto; }
+
+     /* SUMÁRIO */
+     nav.sumario {
+       background: white;
+       border-bottom: 2px solid var(--cinza-borda);
+       padding: 16px 24px;
+       display: flex;
+       gap: 8px;
+       flex-wrap: wrap;
+       justify-content: center;
+       position: sticky;
+       top: 0;
+       z-index: 100;
+       box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+     }
+     nav.sumario a {
+       text-decoration: none;
+       padding: 6px 14px;
+       border-radius: 999px;
+       font-size: 0.85rem;
+       font-weight: 600;
+       transition: all 0.2s;
+     }
+     nav.sumario a:nth-child(1) { background: var(--azul-claro); color: var(--azul); }
+     nav.sumario a:nth-child(2) { background: var(--verde-claro); color: var(--verde); }
+     nav.sumario a:nth-child(3) { background: var(--roxo-claro); color: var(--roxo); }
+     nav.sumario a:nth-child(4) { background: var(--laranja-claro); color: var(--laranja); }
+     nav.sumario a:hover { filter: brightness(0.92); transform: translateY(-1px); }
+
+     /* LAYOUT */
+     main { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+
+     /* SEÇÃO */
+     section { margin-bottom: 60px; }
+     .section-header {
+       display: flex;
+       align-items: center;
+       gap: 14px;
+       margin-bottom: 28px;
+       padding-bottom: 14px;
+       border-bottom: 3px solid;
+     }
+     .section-header .icon {
+       width: 52px; height: 52px;
+       border-radius: 14px;
+       display: flex; align-items: center; justify-content: center;
+       font-size: 1.6rem;
+       flex-shrink: 0;
+     }
+     .section-header h2 { font-size: 1.7rem; font-weight: 800; }
+     .section-header p { font-size: 0.9rem; color: var(--texto-suave); margin-top: 2px; }
+
+     /* cores por seção */
+     #composicao .section-header { border-color: var(--azul); }
+     #composicao .section-header .icon { background: var(--azul-claro); }
+     #agua .section-header { border-color: var(--verde); }
+     #agua .section-header .icon { background: var(--verde-claro); }
+     #macromoleculas .section-header { border-color: var(--roxo); }
+     #macromoleculas .section-header .icon { background: var(--roxo-claro); }
+     #resumo .section-header { border-color: var(--laranja); }
+     #resumo .section-header .icon { background: var(--laranja-claro); }
+
+     /* CARDS */
+     .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+     .card {
+       background: white;
+       border-radius: 16px;
+       padding: 22px;
+       border: 1px solid var(--cinza-borda);
+       box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+       transition: transform 0.2s, box-shadow 0.2s;
+     }
+     .card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.09); }
+     .card .card-icon { font-size: 2rem; margin-bottom: 10px; }
+     .card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+     .card p { font-size: 0.9rem; color: var(--texto-suave); }
+
+     /* TABELAS */
+     .tabela-wrap { overflow-x: auto; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+     table { width: 100%; border-collapse: collapse; background: white; }
+     thead tr { background: linear-gradient(135deg, #1e3a8a, #7c3aed); color: white; }
+     th { padding: 14px 18px; text-align: left; font-size: 0.9rem; font-weight: 700; }
+     td { padding: 12px 18px; border-bottom: 1px solid var(--cinza-borda); font-size: 0.92rem; }
+     tr:nth-child(even) td { background: #f8fafc; }
+     tr:last-child td { border-bottom: none; }
+
+     /* DESTAQUE / CALLOUT */
+     .callout {
+       border-radius: 14px;
+       padding: 18px 22px;
+       margin: 20px 0;
+       display: flex;
+       gap: 14px;
+       align-items: flex-start;
+     }
+     .callout .cl-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+     .callout h4 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+     .callout p, .callout ul { font-size: 0.9rem; }
+     .callout ul { padding-left: 18px; }
+     .callout.azul { background: var(--azul-claro); border-left: 4px solid var(--azul); }
+     .callout.verde { background: var(--verde-claro); border-left: 4px solid var(--verde); }
+     .callout.roxo { background: var(--roxo-claro); border-left: 4px solid var(--roxo); }
+     .callout.laranja { background: var(--laranja-claro); border-left: 4px solid var(--laranja); }
+     .callout.rosa { background: var(--rosa-claro); border-left: 4px solid var(--rosa); }
+
+     /* DIAGRAMA CÉLULA */
+     .diagrama-celula {
+       background: white;
+       border-radius: 20px;
+       padding: 32px;
+       border: 1px solid var(--cinza-borda);
+       margin: 24px 0;
+       text-align: center;
+     }
+     .diagrama-celula svg { max-width: 100%; height: auto; }
+
+     /* BARRAS DE COMPOSIÇÃO */
+     .barra-wrap { margin: 24px 0; }
+     .barra-item { margin-bottom: 14px; }
+     .barra-label { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 0.88rem;
+ font-weight: 600; }
+     .barra-bg { background: var(--cinza-borda); border-radius: 999px; height: 18px; overflow: hidden; }
+     .barra-fill { height: 100%; border-radius: 999px; transition: width 1s ease; display: flex; align-items:
+ center; padding-left: 10px; font-size: 0.75rem; color: white; font-weight: 700; }
+
+     /* MOLÉCULA ÁGUA */
+     .molecula-agua { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: center;
+ margin: 24px 0; }
+     .agua-svg { flex: 0 0 200px; }
+     .agua-props { flex: 1; min-width: 220px; }
+     .agua-prop-item { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; }
+     .agua-prop-item .prop-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items:
+ center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; background: var(--verde-claro); }
+     .agua-prop-item h4 { font-size: 0.95rem; font-weight: 700; }
+     .agua-prop-item p { font-size: 0.85rem; color: var(--texto-suave); }
+
+     /* MACROMOLÉCULAS */
+     .macro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;
+ margin: 24px 0; }
+     .macro-card {
+       border-radius: 16px;
+       padding: 22px;
+       text-align: center;
+       color: white;
+       position: relative;
+       overflow: hidden;
+     }
+     .macro-card::before {
+       content: '';
+       position: absolute;
+       top: -30px; right: -30px;
+       width: 100px; height: 100px;
+       border-radius: 50%;
+       background: rgba(255,255,255,0.1);
+     }
+     .macro-card.proteinas { background: linear-gradient(135deg, #db2777, #9d174d); }
+     .macro-card.carboidratos { background: linear-gradient(135deg, #d97706, #92400e); }
+     .macro-card.lipidios { background: linear-gradient(135deg, #16a34a, #14532d); }
+     .macro-card.nucleicos { background: linear-gradient(135deg, #7c3aed, #4c1d95); }
+     .macro-card .m-icon { font-size: 2.5rem; margin-bottom: 10px; }
+     .macro-card h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 6px; }
+     .macro-card p { font-size: 0.82rem; opacity: 0.9; }
+     .macro-card .monomer { display: inline-block; margin-top: 10px; background: rgba(255,255,255,0.2);
+ border-radius: 999px; padding: 3px 12px; font-size: 0.78rem; font-weight: 600; }
+
+     /* DETALHES MACROMOLÉCULAS */
+     .macro-detalhe {
+       background: white;
+       border-radius: 16px;
+       border: 1px solid var(--cinza-borda);
+       margin-bottom: 20px;
+       overflow: hidden;
+     }
+     .macro-detalhe-header {
+       padding: 16px 22px;
+       display: flex;
+       align-items: center;
+       gap: 12px;
+       font-weight: 800;
+       font-size: 1.05rem;
+     }
+     .macro-detalhe-header.rosa { background: var(--rosa-claro); color: var(--rosa); }
+     .macro-detalhe-header.laranja { background: var(--laranja-claro); color: var(--laranja); }
+     .macro-detalhe-header.verde { background: var(--verde-claro); color: var(--verde); }
+     .macro-detalhe-header.roxo { background: var(--roxo-claro); color: var(--roxo); }
+     .macro-detalhe-body { padding: 20px 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+     @media (max-width: 600px) { .macro-detalhe-body { grid-template-columns: 1fr; } }
+     .macro-detalhe-body .col h4 { font-size: 0.88rem; font-weight: 700; color: var(--texto-suave);
+ text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+     .macro-detalhe-body .col ul { padding-left: 18px; font-size: 0.9rem; }
+     .macro-detalhe-body .col ul li { margin-bottom: 5px; }
+     .macro-detalhe-body .col p { font-size: 0.9rem; }
+
+     /* QUIZ */
+     .quiz { background: white; border-radius: 16px; border: 1px solid var(--cinza-borda); padding: 24px;
+ margin-bottom: 16px; }
+     .quiz h4 { font-weight: 700; margin-bottom: 14px; font-size: 1rem; }
+     .quiz .alternativas { display: flex; flex-direction: column; gap: 8px; }
+     .quiz .alt {
+       padding: 10px 16px;
+       border-radius: 10px;
+       border: 2px solid var(--cinza-borda);
+       font-size: 0.9rem;
+       cursor: pointer;
+       transition: all 0.2s;
+       user-select: none;
+     }
+     .quiz .alt:hover { border-color: var(--azul); background: var(--azul-claro); }
+     .quiz .alt.correta { border-color: var(--verde); background: var(--verde-claro); color: var(--verde);
+ font-weight: 700; }
+     .quiz .alt.errada { border-color: #ef4444; background: #fee2e2; color: #b91c1c; }
+     .quiz .feedback { margin-top: 12px; padding: 10px 14px; border-radius: 10px; font-size: 0.88rem; display:
+ none; }
+     .quiz .feedback.show { display: block; }
+     .quiz .feedback.ok { background: var(--verde-claro); color: var(--verde); font-weight: 600; }
+     .quiz .feedback.fail { background: #fee2e2; color: #b91c1c; font-weight: 600; }
+
+     /* RODAPÉ */
+     footer {
+       text-align: center;
+       padding: 32px;
+       background: var(--texto);
+       color: rgba(255,255,255,0.6);
+       font-size: 0.85rem;
+     }
+     footer strong { color: white; }
+
+     /* UTILITÁRIOS */
+     .text-center { text-align: center; }
+     .mt { margin-top: 20px; }
+     .mb { margin-bottom: 20px; }
+     .badge { display: inline-block; border-radius: 999px; padding: 2px 12px; font-size: 0.78rem; font-weight:
+ 700; }
+     .badge.azul { background: var(--azul-claro); color: var(--azul); }
+     .badge.verde { background: var(--verde-claro); color: var(--verde); }
+     .badge.roxo { background: var(--roxo-claro); color: var(--roxo); }
+     .badge.laranja { background: var(--laranja-claro); color: var(--laranja); }
+
+     @media print {
+       nav.sumario { display: none; }
+       .card:hover { transform: none; }
+     }
+   </style>
+ </head>
+ <body>
+
+ <header>
+   <div class="tag">Biologia Celular</div>
+   <h1>Composição Celular, Água e Macromoléculas</h1>
+   <p>Um guia completo e visual para entender a química da vida — do nível atômico ao molecular</p>
+ </header>
+
+ <nav class="sumario">
+   <a href="#composicao">Composição Celular</a>
+   <a href="#agua">A Água</a>
+   <a href="#macromoleculas">Macromoléculas</a>
+   <a href="#quiz">Quiz de Revisao</a>
+ </nav>
+
+ <main>
+
+   <!-- ============================================================ -->
+   <!-- SEÇÃO 1: COMPOSIÇÃO CELULAR                                  -->
+   <!-- ============================================================ -->
+   <section id="composicao">
+     <div class="section-header">
+       <div class="icon">🔬</div>
+       <div>
+         <h2>Composição Celular</h2>
+         <p>Os elementos e moléculas que formam a matéria viva</p>
+       </div>
+     </div>
+
+     <p style="margin-bottom:20px;">
+       A célula é a unidade básica da vida. Toda a sua estrutura é construída a partir de
+       <strong>elementos químicos</strong> que se combinam em proporções muito específicas.
+       Conhecer esses elementos e suas proporções é o primeiro passo para entender a bioquímica celular.
+     </p>
+
+     <div class="callout azul">
+       <div class="cl-icon">⚛️</div>
+       <div>
+         <h4>Os 4 elementos mais abundantes na matéria viva (CHON)</h4>
+         <p>Carbono (C), Hidrogênio (H), Oxigênio (O) e Nitrogênio (N) respondem por mais de
+ <strong>96%</strong>
+         da massa de qualquer ser vivo. Não é coincidência: esses átomos são pequenos, versáteis e formam
+ ligações fortes e variadas.</p>
+       </div>
+     </div>
+
+     <h3 style="margin:28px 0 14px; font-size:1.1rem;">Composição elementar média de uma célula</h3>
+     <div class="barra-wrap">
+       <div class="barra-item">
+         <div class="barra-label"><span>Oxigênio (O)</span><span>65%</span></div>
+         <div class="barra-bg"><div class="barra-fill" style="width:65%;background:#2563eb;">65%</div></div>
+       </div>
+       <div class="barra-item">
+         <div class="barra-label"><span>Carbono (C)</span><span>18%</span></div>
+         <div class="barra-bg"><div class="barra-fill" style="width:18%;background:#7c3aed;">18%</div></div>
+       </div>
+       <div class="barra-item">
+         <div class="barra-label"><span>Hidrogênio (H)</span><span>10%</span></div>
+         <div class="barra-bg"><div class="barra-fill" style="width:10%;background:#16a34a;">10%</div></div>
+       </div>
+       <div class="barra-item">
+         <div class="barra-label"><span>Nitrogênio (N)</span><span>3%</span></div>
+         <div class="barra-bg"><div class="barra-fill" style="width:3%;background:#ea580c;">3%</div></div>
+       </div>
+       <div class="barra-item">
+         <div class="barra-label"><span>Cálcio, Fósforo, Enxofre e outros</span><span>4%</span></div>
+         <div class="barra-bg"><div class="barra-fill" style="width:4%;background:#db2777;">4%</div></div>
+       </div>
+     </div>
+
+     <h3 style="margin:32px 0 16px; font-size:1.1rem;">Composição molecular de uma célula típica</h3>
+     <div class="tabela-wrap">
+       <table>
+         <thead>
+           <tr>
+             <th>Molécula / Composto</th>
+             <th>% em Massa</th>
+             <th>Função Principal</th>
+           </tr>
+         </thead>
+         <tbody>
+           <tr><td><strong>Água (H₂O)</strong></td><td>70 – 85%</td><td>Solvente universal, transporte, reações
+ metabólicas</td></tr>
+           <tr><td><strong>Proteínas</strong></td><td>10 – 20%</td><td>Estrutura, catálise enzimática, defesa,
+ sinalização</td></tr>
+           <tr><td><strong>Lipídios</strong></td><td>2 – 5%</td><td>Membranas celulares, reserva de energia,
+ hormônios</td></tr>
+           <tr><td><strong>Carboidratos</strong></td><td>1 – 2%</td><td>Fonte imediata de energia, estrutura
+ (celulose)</td></tr>
+           <tr><td><strong>Ácidos Nucleicos</strong></td><td>1 – 2%</td><td>Armazenamento e expressão da
+ informação genética</td></tr>
+           <tr><td><strong>Íons e sais inorgânicos</strong></td><td>1 – 2%</td><td>Equilíbrio osmótico,
+ coenzimas, sinalização</td></tr>
+         </tbody>
+       </table>
+     </div>
+
+     <h3 style="margin:32px 0 16px; font-size:1.1rem;">Tipos de células</h3>
+     <div class="cards">
+       <div class="card">
+         <div class="card-icon">🦠</div>
+         <h3>Célula Procariótica</h3>
+         <p>Sem núcleo definido. O material genético fica solto no citoplasma (nucleoide). Presente em bactérias
+  e archaea. Geralmente menor e mais simples.</p>
+         <div class="mt"><span class="badge azul">Bactérias</span> <span class="badge azul">Archaea</span></div>
+       </div>
+       <div class="card">
+         <div class="card-icon">🧫</div>
+         <h3>Célula Eucariótica</h3>
+         <p>Possui núcleo com membrana nuclear (carioteca) e organelas membranosas (mitocôndrias, retículo,
+ complexo de Golgi etc.). Presente em animais, plantas e fungos.</p>
+         <div class="mt"><span class="badge verde">Animal</span> <span class="badge verde">Vegetal</span> <span
+ class="badge verde">Fungos</span></div>
+       </div>
+       <div class="card">
+         <div class="card-icon">🌿</div>
+         <h3>Célula Vegetal vs Animal</h3>
+         <p>Células vegetais possuem <strong>parede celular</strong> (celulose), <strong>cloroplastos</strong> e
+  <strong>vacúolo central</strong> grande. Células animais têm <strong>centríolos</strong> e lisossomos mais
+ proeminentes.</p>
+       </div>
+     </div>
+
+     <div class="callout verde mt">
+       <div class="cl-icon">💡</div>
+       <div>
+         <h4>Macromoléculas são polímeros!</h4>
+         <p>A maior parte da massa seca de uma célula é composta por <strong>macromoléculas</strong> — moléculas
+  gigantescas formadas pela união de unidades menores (<em>monômeros</em>) por meio de <strong>reações de
+ condensação</strong> (com liberação de água). A quebra desses polímeros é feita por <strong>hidrólise</strong>
+ (com adição de água).</p>
+       </div>
+     </div>
+   </section>
+
+   <!-- ============================================================ -->
+   <!-- SEÇÃO 2: A ÁGUA                                              -->
+   <!-- ============================================================ -->
+   <section id="agua">
+     <div class="section-header">
+       <div class="icon">💧</div>
+       <div>
+         <h2>A Água</h2>
+         <p>A molécula mais importante para a vida</p>
+       </div>
+     </div>
+
+     <p style="margin-bottom:24px;">
+       A água representa entre <strong>70 e 85%</strong> da massa de uma célula típica.
+       Sua importância não é acidental — propriedades únicas emergem da sua estrutura molecular
+       simples (H₂O), tornando-a o solvente ideal para a química da vida.
+     </p>
+
+     <!-- Diagrama molécula de água -->
+     <div class="diagrama-celula">
+       <h3 style="margin-bottom:20px;color:var(--verde);">Estrutura da Molécula de Água</h3>
+       <svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg" style="max-height:260px;">
+         <!-- Oxigênio -->
+         <circle cx="200" cy="140" r="48" fill="#bfdbfe" stroke="#2563eb" stroke-width="3"/>
+         <text x="200" y="135" text-anchor="middle" font-size="22" font-weight="bold" fill="#1e3a8a">O</text>
+         <text x="200" y="156" text-anchor="middle" font-size="11" fill="#3b82f6">δ⁻</text>
+
+         <!-- Hidrogênio esquerdo -->
+         <line x1="160" y1="107" x2="118" y2="74" stroke="#475569" stroke-width="3"/>
+         <circle cx="100" cy="62" r="30" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
+         <text x="100" y="57" text-anchor="middle" font-size="20" font-weight="bold" fill="#14532d">H</text>
+         <text x="100" y="74" text-anchor="middle" font-size="11" fill="#16a34a">δ⁺</text>
+
+         <!-- Hidrogênio direito -->
+         <line x1="240" y1="107" x2="282" y2="74" stroke="#475569" stroke-width="3"/>
+         <circle cx="300" cy="62" r="30" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
+         <text x="300" y="57" text-anchor="middle" font-size="20" font-weight="bold" fill="#14532d">H</text>
+         <text x="300" y="74" text-anchor="middle" font-size="11" fill="#16a34a">δ⁺</text>
+
+         <!-- Ângulo -->
+         <path d="M 140 108 A 30 30 0 0 1 260 108" fill="none" stroke="#94a3b8" stroke-width="1.5"
+ stroke-dasharray="4,3"/>
+         <text x="200" y="105" text-anchor="middle" font-size="13" fill="#64748b">104,5°</text>
+
+         <!-- Pares de elétrons livres -->
+         <ellipse cx="178" cy="185" rx="12" ry="7" fill="#fbbf24" opacity="0.8"/>
+         <ellipse cx="222" cy="185" rx="12" ry="7" fill="#fbbf24" opacity="0.8"/>
+         <text x="200" y="215" text-anchor="middle" font-size="11" fill="#92400e">pares de elétrons
+ livres</text>
+
+         <!-- Setas de dipolo -->
+         <defs>
+           <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+             <path d="M0,0 L0,6 L8,3 z" fill="#7c3aed"/>
+           </marker>
+         </defs>
+         <line x1="200" y1="250" x2="200" y2="192" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow)"/>
+         <text x="200" y="268" text-anchor="middle" font-size="11" fill="#7c3aed">molécula polar (dipolo)</text>
+       </svg>
+       <p style="color:var(--texto-suave);font-size:0.85rem;margin-top:8px;">
+         O átomo de O atrai mais fortemente os elétrons (maior eletronegatividade), gerando cargas parciais —
+ isso torna a água <strong>polar</strong>.
+       </p>
+     </div>
+
+     <!-- Propriedades -->
+     <h3 style="margin:28px 0 18px;font-size:1.1rem;">Propriedades da Água e sua Importância Biológica</h3>
+
+     <div class="molecula-agua">
+       <div class="agua-props">
+         <div class="agua-prop-item">
+           <div class="prop-icon">🔗</div>
+           <div>
+             <h4>Pontes de Hidrogênio</h4>
+             <p>O O⁻ parcial de uma molécula atrai o H⁺ parcial de outra, formando ligações fracas mas
+ numerosas. Responsável pela maioria das propriedades únicas da água.</p>
+           </div>
+         </div>
+         <div class="agua-prop-item">
+           <div class="prop-icon">🌡️</div>
+           <div>
+             <h4>Alto Calor Específico</h4>
+             <p>A água resiste a variações de temperatura. Isso protege os organismos de flutuações bruscas,
+ mantendo o ambiente celular estável.</p>
+           </div>
+         </div>
+         <div class="agua-prop-item">
+           <div class="prop-icon">🧊</div>
+           <div>
+             <h4>Gelo menos denso que água líquida</h4>
+             <p>Ao solidificar, as moléculas se afastam formando uma rede cristalina. O gelo flutua, protegendo
+ ecossistemas aquáticos no inverno.</p>
+           </div>
+         </div>
+         <div class="agua-prop-item">
+           <div class="prop-icon">🫧</div>
+           <div>
+             <h4>Tensão Superficial</h4>
+             <p>Pontes de hidrogênio criam uma "película" na superfície da água. Permite que pequenos insetos
+ andem sobre a água e auxilia no transporte em plantas.</p>
+           </div>
+         </div>
+         <div class="agua-prop-item">
+           <div class="prop-icon">⚗️</div>
+           <div>
+             <h4>Solvente Universal</h4>
+             <p>Dissolve substâncias iônicas e polares (sais, açúcares, aminoácidos). Indispensável para reações
+  metabólicas e transporte de nutrientes.</p>
+           </div>
+         </div>
+         <div class="agua-prop-item">
+           <div class="prop-icon">🔥</div>
+           <div>
+             <h4>Alto Calor de Vaporização</h4>
+             <p>Precisa de muita energia para evaporar. A sudorese funciona justamente por isso: a evaporação do
+  suor retira calor do corpo, resfriando-o.</p>
+           </div>
+         </div>
+       </div>
+     </div>
+
+     <!-- Substâncias hidrofílicas e hidrofóbicas -->
+     <div class="cards mt">
+       <div class="card">
+         <div class="card-icon">💙</div>
+         <h3>Substâncias Hidrofílicas</h3>
+         <p>Atraídas pela água. São polares ou iônicas (sais, açúcares, aminoácidos com grupos ionizáveis). Se
+ dissolvem facilmente no meio aquoso celular.</p>
+       </div>
+       <div class="card">
+         <div class="card-icon">🛢️</div>
+         <h3>Substâncias Hidrofóbicas</h3>
+         <p>Repelidas pela água. São apolares (óleos, gorduras, cadeias carbônicas). Tendem a se agrupar entre
+ si — princípio fundamental das membranas celulares.</p>
+       </div>
+       <div class="card">
+         <div class="card-icon">🔄</div>
+         <h3>Anfipáticas</h3>
+         <p>Possuem uma parte polar e uma apolar (ex: fosfolipídios). Formam estruturas como micelas e bicamadas
+  lipídicas — a base das membranas celulares.</p>
+       </div>
+     </div>
+
+     <div class="callout verde mt">
+       <div class="cl-icon">🧠</div>
+       <div>
+         <h4>Por que a membrana celular funciona?</h4>
+         <p>Os <strong>fosfolipídios</strong> são anfipáticos: a "cabeça" polar se orienta para a água (dentro e
+  fora da célula) e as "caudas" apolares se escondem no interior da bicamada, longe da água. Esse arranjo
+ espontâneo forma a barreira seletiva que define a célula.</p>
+       </div>
+     </div>
+   </section>
+
+   <!-- ============================================================ -->
+   <!-- SEÇÃO 3: MACROMOLÉCULAS                                      -->
+   <!-- ============================================================ -->
+   <section id="macromoleculas">
+     <div class="section-header">
+       <div class="icon">🧬</div>
+       <div>
+         <h2>Macromoléculas Biológicas</h2>
+         <p>Os quatro grandes grupos de biomoléculas</p>
+       </div>
+     </div>
+
+     <p style="margin-bottom:24px;">
+       As macromoléculas são as grandes moléculas orgânicas que sustentam a estrutura e as funções dos seres
+ vivos.
+       Existem quatro classes principais, cada uma com <strong>monômeros</strong> específicos e funções
+ distintas.
+     </p>
+
+     <div class="macro-grid">
+       <div class="macro-card proteinas">
+         <div class="m-icon">🥩</div>
+         <h3>Proteínas</h3>
+         <p>Estrutura, catálise, defesa, transporte, movimento</p>
+         <div class="monomer">Aminoácidos</div>
+       </div>
+       <div class="macro-card carboidratos">
+         <div class="m-icon">🍞</div>
+         <h3>Carboidratos</h3>
+         <p>Energia imediata e reserva, estrutura</p>
+         <div class="monomer">Monossacarídeos</div>
+       </div>
+       <div class="macro-card lipidios">
+         <div class="m-icon">🫒</div>
+         <h3>Lipídios</h3>
+         <p>Membranas, reserva energética, hormônios</p>
+         <div class="monomer">Ácidos graxos + Glicerol</div>
+       </div>
+       <div class="macro-card nucleicos">
+         <div class="m-icon">🧬</div>
+         <h3>Ácidos Nucleicos</h3>
+         <p>Informação genética, síntese de proteínas</p>
+         <div class="monomer">Nucleotídeos</div>
+       </div>
+     </div>
+
+     <!-- ===================== PROTEÍNAS ========================== -->
+     <h3 style="margin:36px 0 14px; font-size:1.2rem; color:var(--rosa);">Proteínas</h3>
+
+     <div class="macro-detalhe">
+       <div class="macro-detalhe-header rosa">
+         <span>🥩</span> Proteínas — os polímeros mais versáteis da célula
+       </div>
+       <div class="macro-detalhe-body">
+         <div class="col">
+           <h4>Monômero</h4>
+           <p>Os <strong>aminoácidos</strong> (20 tipos diferentes). Cada um tem um grupo amino (-NH₂), um grupo
+  carboxila (-COOH), e uma cadeia lateral (R) variável.</p>
+           <br>
+           <h4>Ligação entre monômeros</h4>
+           <p><strong>Ligação peptídica</strong> — formada entre o -COOH de um aminoácido e o -NH₂ do seguinte,
+ com liberação de água.</p>
+         </div>
+         <div class="col">
+           <h4>Funções</h4>
+           <ul>
+             <li><strong>Enzimática:</strong> catalisam reações (amilase, lipase)</li>
+             <li><strong>Estrutural:</strong> colágeno, queratina</li>
+             <li><strong>Transporte:</strong> hemoglobina (O₂)</li>
+             <li><strong>Defesa:</strong> anticorpos (imunoglobulinas)</li>
+             <li><strong>Hormonal:</strong> insulina, glucagon</li>
+             <li><strong>Contração:</strong> actina, miosina</li>
+           </ul>
+         </div>
+       </div>
+     </div>
+
+     <div class="callout rosa">
+       <div class="cl-icon">🏗️</div>
+       <div>
+         <h4>Os 4 níveis de estrutura das proteínas</h4>
+         <ul>
+           <li><strong>Primária:</strong> sequência linear de aminoácidos (determinada pelo DNA)</li>
+           <li><strong>Secundária:</strong> dobramento local em alfa-hélice ou folha-beta (pontes de H)</li>
+           <li><strong>Terciária:</strong> dobramento tridimensional da cadeia inteira (forma funcional)</li>
+           <li><strong>Quaternária:</strong> associação de duas ou mais cadeias polipeptídicas (ex: hemoglobina
+ = 4 cadeias)</li>
+         </ul>
+       </div>
+     </div>
+
+     <!-- ===================== CARBOIDRATOS ======================= -->
+     <h3 style="margin:36px 0 14px; font-size:1.2rem; color:var(--laranja);">Carboidratos (Glicídios)</h3>
+
+     <div class="macro-detalhe">
+       <div class="macro-detalhe-header laranja">
+         <span>🍞</span> Carboidratos — combustível e estrutura
+       </div>
+       <div class="macro-detalhe-body">
+         <div class="col">
+           <h4>Classificação</h4>
+           <ul>
+             <li><strong>Monossacarídeos:</strong> glicose, frutose, galactose, ribose</li>
+             <li><strong>Dissacarídeos:</strong> sacarose (glicose + frutose), lactose (glicose + galactose),
+ maltose</li>
+             <li><strong>Polissacarídeos:</strong> amido, glicogênio, celulose, quitina</li>
+           </ul>
+         </div>
+         <div class="col">
+           <h4>Funções</h4>
+           <ul>
+             <li><strong>Energia:</strong> glicose é o principal "combustível" celular</li>
+             <li><strong>Reserva animal:</strong> glicogênio (fígado e músculo)</li>
+             <li><strong>Reserva vegetal:</strong> amido</li>
+             <li><strong>Estrutural:</strong> celulose (parede de plantas), quitina (exoesqueleto)</li>
+             <li><strong>Sinalização:</strong> glicocálix (reconhecimento celular)</li>
+           </ul>
+         </div>
+       </div>
+     </div>
+
+     <div class="tabela-wrap mt">
+       <table>
+         <thead><tr><th>Polissacarídeo</th><th>Monômero</th><th>Organismo</th><th>Função</th></tr></thead>
+         <tbody>
+           <tr><td>Amido</td><td>α-glicose</td><td>Plantas</td><td>Reserva de energia</td></tr>
+           <tr><td>Glicogênio</td><td>α-glicose</td><td>Animais/Fungos</td><td>Reserva de energia</td></tr>
+           <tr><td>Celulose</td><td>β-glicose</td><td>Plantas</td><td>Parede celular (estrutural)</td></tr>
+
+ <tr><td>Quitina</td><td>N-acetilglicosamina</td><td>Fungos/Artrópodes</td><td>Parede/Exoesqueleto</td></tr>
+         </tbody>
+       </table>
+     </div>
+
+     <!-- ===================== LIPÍDIOS ========================== -->
+     <h3 style="margin:36px 0 14px; font-size:1.2rem; color:var(--verde);">Lipídios</h3>
+
+     <div class="macro-detalhe">
+       <div class="macro-detalhe-header verde">
+         <span>🫒</span> Lipídios — membranas, energia e sinalização
+       </div>
+       <div class="macro-detalhe-body">
+         <div class="col">
+           <h4>Tipos principais</h4>
+           <ul>
+             <li><strong>Triglicerídeos:</strong> gorduras e óleos (glicerol + 3 ácidos graxos)</li>
+             <li><strong>Fosfolipídios:</strong> componente da membrana celular (anfipáticos)</li>
+             <li><strong>Esteroides:</strong> colesterol, hormônios sexuais (testosterona, estrogênio)</li>
+             <li><strong>Ceras:</strong> impermeabilização</li>
+           </ul>
+         </div>
+         <div class="col">
+           <h4>Funções</h4>
+           <ul>
+             <li><strong>Membrana celular:</strong> bicamada de fosfolipídios</li>
+             <li><strong>Reserva energética:</strong> triglicerídeos (rendimento 2× maior que carboidratos)</li>
+             <li><strong>Hormônios:</strong> esteroides sexuais e adrenais</li>
+             <li><strong>Isolamento térmico:</strong> tecido adiposo</li>
+             <li><strong>Vitaminas lipossolúveis:</strong> A, D, E, K</li>
+           </ul>
+         </div>
+       </div>
+     </div>
+
+     <div class="callout verde">
+       <div class="cl-icon">🔬</div>
+       <div>
+         <h4>Ácidos graxos saturados vs. insaturados</h4>
+         <p><strong>Saturados:</strong> todas as ligações C-C simples, sólidos em temperatura ambiente (gordura
+ animal, manteiga). <strong>Insaturados:</strong> possuem uma ou mais duplas ligações C=C, líquidos em
+ temperatura ambiente (óleos vegetais). As duplas ligações criam "dobras" na cadeia, dificultando o
+ empacotamento — por isso são líquidos.</p>
+       </div>
+     </div>
+
+     <!-- ===================== ÁCIDOS NUCLEICOS ================== -->
+     <h3 style="margin:36px 0 14px; font-size:1.2rem; color:var(--roxo);">Ácidos Nucleicos</h3>
+
+     <div class="macro-detalhe">
+       <div class="macro-detalhe-header roxo">
+         <span>🧬</span> Ácidos Nucleicos — o código da vida
+       </div>
+       <div class="macro-detalhe-body">
+         <div class="col">
+           <h4>Estrutura do Nucleotídeo (monômero)</h4>
+           <ul>
+             <li>1 grupo fosfato</li>
+             <li>1 açúcar pentose (ribose no RNA, desoxirribose no DNA)</li>
+             <li>1 base nitrogenada</li>
+           </ul>
+           <br>
+           <h4>Bases nitrogenadas</h4>
+           <ul>
+             <li><strong>Púrinas:</strong> Adenina (A) e Guanina (G)</li>
+             <li><strong>Pirimidinas:</strong> Citosina (C), Timina (T) — só DNA, Uracila (U) — só RNA</li>
+           </ul>
+         </div>
+         <div class="col">
+           <h4>DNA vs RNA</h4>
+           <ul>
+             <li><strong>DNA:</strong> dupla fita, base T, desoxirribose — armazena a informação genética</li>
+             <li><strong>RNAm:</strong> mensageiro — leva informação do núcleo ao ribossomo</li>
+             <li><strong>RNAt:</strong> transportador — carrega aminoácidos na tradução</li>
+             <li><strong>RNAr:</strong> ribosomal — componente do ribossomo</li>
+           </ul>
+         </div>
+       </div>
+     </div>
+
+     <div class="callout roxo">
+       <div class="cl-icon">🔑</div>
+       <div>
+         <h4>Complementaridade de bases — a chave da replicação e transcrição</h4>
+         <p>As bases se pareiam de forma específica por pontes de hidrogênio:<br>
+         <strong>A — T</strong> (2 pontes de H) | <strong>G — C</strong> (3 pontes de H)<br>
+         No RNA, T é substituída por U: <strong>A — U</strong><br>
+         Essa regra garante cópia fiel do DNA e a formação do RNAm na transcrição.</p>
+       </div>
+     </div>
+
+     <!-- FLUXO DA INFORMAÇÃO GENÉTICA -->
+     <h3 style="margin:28px 0 14px;font-size:1.1rem;">Dogma Central da Biologia Molecular</h3>
+     <div class="diagrama-celula">
+       <svg viewBox="0 0 560 90" xmlns="http://www.w3.org/2000/svg" style="max-height:90px;">
+         <defs>
+           <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+             <path d="M0,0 L0,6 L8,3 z" fill="#7c3aed"/>
+           </marker>
+         </defs>
+         <!-- DNA -->
+         <rect x="10" y="20" width="110" height="50" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+         <text x="65" y="41" text-anchor="middle" font-size="14" font-weight="bold" fill="#4c1d95">DNA</text>
+         <text x="65" y="58" text-anchor="middle" font-size="11" fill="#6d28d9">Replicação</text>
+         <!-- Seta replicação (laço) -->
+         <path d="M65,20 Q65,2 65,20" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="3,3"/>
+
+         <!-- Seta DNA→RNA -->
+         <line x1="122" y1="45" x2="195" y2="45" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arr2)"/>
+         <text x="158" y="38" text-anchor="middle" font-size="10" fill="#7c3aed">Transcrição</text>
+
+         <!-- RNA -->
+         <rect x="198" y="20" width="110" height="50" rx="12" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+         <text x="253" y="41" text-anchor="middle" font-size="14" font-weight="bold" fill="#9d174d">RNAm</text>
+         <text x="253" y="58" text-anchor="middle" font-size="11" fill="#be185d">núcleo → citoplasma</text>
+
+         <!-- Seta RNA→Proteína -->
+         <line x1="310" y1="45" x2="383" y2="45" stroke="#db2777" stroke-width="2.5" marker-end="url(#arr2)"/>
+         <text x="346" y="38" text-anchor="middle" font-size="10" fill="#db2777">Tradução</text>
+
+         <!-- Proteína -->
+         <rect x="386" y="20" width="160" height="50" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+         <text x="466" y="41" text-anchor="middle" font-size="14" font-weight="bold"
+ fill="#14532d">Proteína</text>
+         <text x="466" y="58" text-anchor="middle" font-size="11" fill="#166534">ribossomo</text>
+       </svg>
+       <p style="font-size:0.82rem;color:var(--texto-suave);margin-top:8px;">
+         A informação flui do DNA → RNAm → Proteína. Esse é o "Dogma Central" da biologia molecular.
+       </p>
+     </div>
+   </section>
+
+   <!-- ============================================================ -->
+   <!-- SEÇÃO 4: QUIZ                                                -->
+   <!-- ============================================================ -->
+   <section id="quiz">
+     <div class="section-header">
+       <div class="icon">📝</div>
+       <div>
+         <h2>Quiz de Revisão</h2>
+         <p>Teste seu conhecimento — clique na alternativa correta</p>
+       </div>
+     </div>
+
+     <div class="quiz">
+       <h4>1. Qual propriedade da água permite que organismos resistam a variações bruscas de temperatura?</h4>
+       <div class="alternativas">
+         <div class="alt" onclick="responder(this,'errada','Q1')">A) Tensão superficial</div>
+         <div class="alt" onclick="responder(this,'correta','Q1')">B) Alto calor específico</div>
+         <div class="alt" onclick="responder(this,'errada','Q1')">C) Alta densidade no estado sólido</div>
+         <div class="alt" onclick="responder(this,'errada','Q1')">D) Caráter apolar</div>
+       </div>
+       <div class="feedback" id="fb-Q1"></div>
+     </div>
+
+     <div class="quiz">
+       <h4>2. O monômero das proteínas é:</h4>
+       <div class="alternativas">
+         <div class="alt" onclick="responder(this,'errada','Q2')">A) Nucleotídeo</div>
+         <div class="alt" onclick="responder(this,'errada','Q2')">B) Glicose</div>
+         <div class="alt" onclick="responder(this,'correta','Q2')">C) Aminoácido</div>
+         <div class="alt" onclick="responder(this,'errada','Q2')">D) Ácido graxo</div>
+       </div>
+       <div class="feedback" id="fb-Q2"></div>
+     </div>
+
+     <div class="quiz">
+       <h4>3. A celulose, principal componente da parede celular das plantas, é um polissacarídeo formado
+ por:</h4>
+       <div class="alternativas">
+         <div class="alt" onclick="responder(this,'errada','Q3')">A) α-glicose (como o amido)</div>
+         <div class="alt" onclick="responder(this,'correta','Q3')">B) β-glicose</div>
+         <div class="alt" onclick="responder(this,'errada','Q3')">C) Frutose</div>
+         <div class="alt" onclick="responder(this,'errada','Q3')">D) Galactose</div>
+       </div>
+       <div class="feedback" id="fb-Q3"></div>
+     </div>
+
+     <div class="quiz">
+       <h4>4. Qual das afirmações sobre a estrutura do DNA é CORRETA?</h4>
+       <div class="alternativas">
+         <div class="alt" onclick="responder(this,'errada','Q4')">A) É formado por uma única fita de
+ nucleotídeos</div>
+         <div class="alt" onclick="responder(this,'errada','Q4')">B) Contém a base uracila no lugar da
+ timina</div>
+         <div class="alt" onclick="responder(this,'correta','Q4')">C) A adenina se pareia com a timina por duas
+ pontes de hidrogênio</div>
+         <div class="alt" onclick="responder(this,'errada','Q4')">D) O açúcar presente é a ribose</div>
+       </div>
+       <div class="feedback" id="fb-Q4"></div>
+     </div>
+
+     <div class="quiz">
+       <h4>5. Por que os fosfolipídios formam espontaneamente a bicamada da membrana celular em meio
+ aquoso?</h4>
+       <div class="alternativas">
+         <div class="alt" onclick="responder(this,'errada','Q5')">A) Porque são completamente hidrofílicos</div>
+         <div class="alt" onclick="responder(this,'errada','Q5')">B) Porque são completamente hidrofóbicos</div>
+         <div class="alt" onclick="responder(this,'correta','Q5')">C) Porque são anfipáticos — a cabeça polar
+ busca a água e as caudas apolares se afastam dela</div>
+         <div class="alt" onclick="responder(this,'errada','Q5')">D) Porque possuem carga elétrica líquida
+ positiva</div>
+       </div>
+       <div class="feedback" id="fb-Q5"></div>
+     </div>
+
+     <div class="quiz">
+       <h4>6. O "Dogma Central da Biologia Molecular" descreve o fluxo da informação genética como:</h4>
+       <div class="alternativas">
+         <div class="alt" onclick="responder(this,'errada','Q6')">A) Proteína → RNA → DNA</div>
+         <div class="alt" onclick="responder(this,'correta','Q6')">B) DNA → RNAm → Proteína</div>
+         <div class="alt" onclick="responder(this,'errada','Q6')">C) RNA → DNA → Proteína</div>
+         <div class="alt" onclick="responder(this,'errada','Q6')">D) Proteína → DNA → RNA</div>
+       </div>
+       <div class="feedback" id="fb-Q6"></div>
+     </div>
+
+   </section>
+
+ </main>
+
+ <footer>
+   <p>Material de estudo elaborado com carinho 💙</p>
+   <p style="margin-top:8px;"><strong>Biologia Celular</strong> — Composição, Água e Macromoléculas</p>
+ </footer>
+
+ <script>
+   const feedbacks = {
+     Q1: { correta: "Correto! O alto calor específico da água deve-se às numerosas pontes de hidrogênio, que
+ absorvem energia sem elevar muito a temperatura." },
+     Q2: { correta: "Correto! Os 20 tipos de aminoácidos são os monômeros das proteínas, unidos por ligações
+ peptídicas." },
+     Q3: { correta: "Correto! A β-glicose forma a celulose com ligações β(1→4), que não conseguimos digerir (por
+  isso fibra alimentar!)." },
+     Q4: { correta: "Correto! A — T formam 2 pontes de hidrogênio; G — C formam 3. Essa regra é base da
+ complementaridade do DNA." },
+     Q5: { correta: "Correto! A natureza anfipática dos fosfolipídios faz com que eles se auto-organizem em
+ bicamada — um dos princípios mais elegantes da biologia." },
+     Q6: { correta: "Correto! DNA é transcrito em RNAm (transcrição), que é traduzido em proteína (tradução) nos
+  ribossomos." },
+   };
+
+   function responder(el, tipo, qid) {
+     const quiz = el.closest('.quiz');
+     const alts = quiz.querySelectorAll('.alt');
+     // Verifica se já respondida
+     const jaRespondida = [...alts].some(a => a.classList.contains('correta') ||
+ a.classList.contains('errada'));
+     if (jaRespondida) return;
+
+     alts.forEach(a => { a.onclick = null; });
+     el.classList.add(tipo);
+
+     if (tipo === 'errada') {
+       alts.forEach(a => {
+         if (a.getAttribute('onclick') === null) {
+           // tenta encontrar a correta
+         }
+       });
+       // Encontra e marca a correta
+       quiz.querySelectorAll('.alt').forEach(a => {
+         if (a.getAttribute('onclick') && a.getAttribute('onclick').includes("'correta'")) {
+           a.classList.add('correta');
+         }
+       });
+     }
+
+     const fb = document.getElementById('fb-' + qid);
+     fb.textContent = tipo === 'correta'
+       ? '✅ ' + feedbacks[qid].correta
+       : '❌ Resposta errada. ' + feedbacks[qid].correta;
+     fb.className = 'feedback show ' + (tipo === 'correta' ? 'ok' : 'fail');
+   }
+ </script>
+ </body>
+ </html>
